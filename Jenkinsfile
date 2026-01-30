@@ -6,14 +6,14 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Installing dependencies'
-                sh 'npm install'
+                bat 'npm install'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Running tests'
-                sh 'npm test'
+                bat 'npm test'
             }
         }
 
@@ -26,7 +26,7 @@ pipeline {
         stage('Security') {
             steps {
                 echo 'Running security audit'
-                sh 'npm audit --audit-level=high || true'
+                bat 'npm audit --audit-level=high || exit 0'
             }
         }
 
